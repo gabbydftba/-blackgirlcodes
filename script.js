@@ -10,18 +10,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // CHANGE THIS TO YOUR REAL BUSINESS EMAIL.
-  const bookingEmail = "YOUR-EMAIL@example.com";
+  // Booking and contact messages go to this address.
+  const bookingEmail = "gabbydftba@gmail.com";
 
   document.querySelectorAll("form[data-mailto]").forEach(form => {
 
     form.addEventListener("submit", function(event) {
       event.preventDefault();
-
-      if (bookingEmail === "YOUR-EMAIL@example.com") {
-        alert("Please add your real email address in script.js first.");
-        return;
-      }
 
       const formData = new FormData(form);
       let message = "";
