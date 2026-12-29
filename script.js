@@ -107,11 +107,16 @@ document.addEventListener("DOMContentLoaded", function () {
   function calendarLink(form, answers) {
     const chosen = form.querySelector("#f-date");
     if (!chosen || !chosen.value || !answers.Time) return "";
-    const part = answers.Time.match(/^(\d+):(\d+) (AM|PM)$/);
+    const part = answers.Time.match(/^(\d+):(\d+) (AM|PM|Midnight)$/);
     if (!part) return "";
-    const hour = Number(part[1]) % 12 + (part[3] === "PM" ? 12 : 0);
-    const day = chosen.dataset.code.replace(/-/g, "");
-    const at = function (h) { return day + "T" + String(h).padStart(2, "0") + part[2] + "00"; };
+    // Midnight means the end of the chosen day, so it counts as hour 24.
+    const hour = part[3] === "Midnight" ? 24 : Number(part[1]) % 12 + (part[3] === "PM" ? 12 : 0);
+    const on = chosen.dataset.code.split("-").map(Number);
+    const two = function (n) { return String(n).padStart(2, "0"); };
+    const at = function (h) {
+      const d = new Date(on[0], on[1] - 1, on[2] + Math.floor(h / 24));
+      return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "T" + two(h % 24) + part[2] + "00";
+    };
     return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
       encodeURIComponent("Photoshoot: " + answers["First Name"]) + "&dates=" + at(hour) + "/" + at(hour + 2);
   }
