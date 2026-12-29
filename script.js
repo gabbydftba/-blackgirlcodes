@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // Booking and contact messages go to this address.
   const bookingEmail = "gabbydftba@gmail.com";
 
+  // Days nobody can pick, written like "2027-01-15". Weekdays: 0 is Sunday, 6 is Saturday.
+  const daysOff = [];
+  const weekdaysOff = [];
+
   // Inside the Wix site: tell the page how tall the form is, so there is no second scrollbar.
   if (document.documentElement.classList.contains("embed") && window.parent !== window) {
     const tell = function () {
@@ -40,6 +44,78 @@ document.addEventListener("DOMContentLoaded", function () {
     return answers;
   }
 
+  // Month calendar: tomorrow up to six months ahead.
+  function setUpCalendar(form) {
+    const chosen = document.getElementById("f-date");
+    const picked = document.getElementById("picked");
+    const days = document.getElementById("cal-days");
+    const back = document.getElementById("cal-back");
+    const next = document.getElementById("cal-next");
+    const now = new Date();
+    const first = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const last = new Date(now.getFullYear(), now.getMonth() + 6, now.getDate());
+    let month = new Date(first.getFullYear(), first.getMonth(), 1);
+    const long = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
+    const code = function (d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    };
+
+    const say = function () {
+      const time = form.querySelector('[name="Time"]:checked');
+      picked.classList.remove("missing");
+      picked.textContent = chosen.value ? "Your pick: " + chosen.value + (time ? " at " + time.value : "") : "No day picked yet.";
+    };
+
+    const draw = function () {
+      document.getElementById("cal-month").textContent = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      back.disabled = month <= first;
+      next.disabled = new Date(month.getFullYear(), month.getMonth() + 1, 1) > last;
+      days.textContent = "";
+      for (let i = 0; i < month.getDay(); i++) days.append(document.createElement("span"));
+      const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      for (let n = 1; n <= count; n++) {
+        const day = new Date(month.getFullYear(), month.getMonth(), n);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "cal-day";
+        button.textContent = n;
+        const words = day.toLocaleDateString("en-US", long);
+        button.setAttribute("aria-label", words);
+        button.disabled = day < first || day > last || daysOff.includes(code(day)) || weekdaysOff.includes(day.getDay());
+        button.setAttribute("aria-pressed", chosen.value === words);
+        button.addEventListener("click", function () {
+          chosen.value = words;
+          chosen.dataset.code = code(day);
+          days.querySelectorAll(".cal-day").forEach(function (b) { b.setAttribute("aria-pressed", b === button); });
+          say();
+        });
+        days.append(button);
+      }
+    };
+    back.addEventListener("click", function () { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); draw(); });
+    next.addEventListener("click", function () { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); draw(); });
+    form.addEventListener("change", say);
+    form.addEventListener("reset", function () {
+      chosen.value = "";
+      setTimeout(function () { draw(); say(); });
+    });
+    draw();
+    say();
+  }
+
+  // One tap in Gabby's email puts the request on her Google Calendar, held for two hours.
+  function calendarLink(form, answers) {
+    const chosen = form.querySelector("#f-date");
+    if (!chosen || !chosen.value || !answers.Time) return "";
+    const part = answers.Time.match(/^(\d+):(\d+) (AM|PM)$/);
+    if (!part) return "";
+    const hour = Number(part[1]) % 12 + (part[3] === "PM" ? 12 : 0);
+    const day = chosen.dataset.code.replace(/-/g, "");
+    const at = function (h) { return day + "T" + String(h).padStart(2, "0") + part[2] + "00"; };
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+      encodeURIComponent("Photoshoot: " + answers["First Name"]) + "&dates=" + at(hour) + "/" + at(hour + 2);
+  }
+
   // Booking form extras
   const shoot = document.getElementById("shoot");
   if (shoot) {
@@ -72,9 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("change", describe);
     describe();
 
-    const now = new Date();
-    const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    form.querySelectorAll("[data-future]").forEach(function (d) { d.min = today; });
+    setUpCalendar(form);
   }
 
   // Sends a form to Gabby's inbox. If that fails, offers the visitor's own email app instead.
@@ -85,7 +159,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
+      const day = form.querySelector("#f-date");
+      if (day && !day.value) {
+        const picked = document.getElementById("picked");
+        picked.textContent = "Please tap a day on the calendar.";
+        picked.classList.add("missing");
+        document.getElementById("calendar").scrollIntoView({ block: "center" });
+        return;
+      }
       const answers = readAnswers(form);
+      const hold = calendarLink(form, answers);
+      if (hold) answers["Add to Google Calendar"] = hold;
       const subject = form.dataset.subject + ": " + answers["First Name"] + " " + answers["Last Name"];
       button.disabled = true;
       button.textContent = "SENDING...";
@@ -108,11 +192,11 @@ document.addEventListener("DOMContentLoaded", function () {
         clearTimeout(timer);
         const result = await reply.json();
         if (!reply.ok || String(result.success) !== "true") throw new Error(result.message || "HTTP " + reply.status);
-        status.textContent = form.dataset.done;
+        status.textContent = form.dataset.done + (answers.Date ? " You asked for " + answers.Date + " at " + answers.Time + "." : "");
         form.reset();
         form.dispatchEvent(new Event("change"));
       } catch (error) {
-        const text = Object.keys(answers).map(function (k) { return k + ": " + answers[k]; }).join("\n");
+        const text = Object.keys(answers).filter(function (k) { return answers[k] !== "Not answered"; }).map(function (k) { return k + ": " + answers[k]; }).join("\n");
         const link = document.createElement("a");
         link.href = "mailto:" + bookingEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
         link.target = "_top";

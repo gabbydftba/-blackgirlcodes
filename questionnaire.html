@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a Shoot | Poux Productions</title>
-  <meta name="description" content="Send a booking request to Gabby Poux: choose a package, dates, location, look and vibe. No payment needed.">
+  <meta name="description" content="Send a booking request to Gabby Poux: choose your shoot, day, time and look. No payment needed.">
   <meta name="theme-color" content="#090b0a">
   <link rel="canonical" href="https://gabbydftba.github.io/-blackgirlcodes/questionnaire.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Book a Shoot | Poux Productions">
-  <meta property="og:description" content="Send a booking request to Gabby Poux: choose a package, dates, location, look and vibe. No payment needed.">
+  <meta property="og:description" content="Send a booking request to Gabby Poux: choose your shoot, day, time and look. No payment needed.">
   <meta property="og:url" content="https://gabbydftba.github.io/-blackgirlcodes/questionnaire.html">
   <meta property="og:image" content="https://static.wixstatic.com/media/56710a_41187ea1703c46c7b3c34df456ac3f0b~mv2.jpg/v1/fill/w_1200,h_630,fp_0.49_0.25,q_80/photo.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://static.wixstatic.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,42 +36,48 @@
   <h1>Book a Shoot</h1>
   <p>Tell me what you want your session to feel like. No payment needed. Gabby will email you to confirm a date.</p>
 </div></section><section class="section"><div class="container form-wrap">
-<form class="form-panel" data-send data-subject="New booking request" data-done="Your booking request was sent. Gabby will email you to set the date.">
-<h2>About You</h2>
-<div class="form-grid">
-<div class="field"><label for="f-first-name">First Name *</label><input id="f-first-name" type="text" name="First Name" required autocomplete="given-name"></div>
-<div class="field"><label for="f-last-name">Last Name *</label><input id="f-last-name" type="text" name="Last Name" required autocomplete="family-name"></div>
-<div class="field"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="Email" required autocomplete="email"></div>
-<div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="Phone" autocomplete="tel"></div>
-</div>
-<h2>Your Shoot</h2>
-<div class="form-grid">
-<div class="field full"><label for="f-package">Package</label><select id="f-package" name="Package"><option value="Not sure yet">Not sure yet</option><option value="Creative Portraits" data-info="2 hours, unlimited scenes, retouching included, 8 final images">Creative Portraits, $350</option><option value="Editorial Photoshoot" data-info="2 hours, unlimited scenes, retouching included, 20 final images">Editorial Photoshoot, $350</option><option value="Lifestyle &amp; Personal Branding" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Lifestyle &amp; Personal Branding, $500</option><option value="Maternity Photoshoot" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Maternity Photoshoot, $500</option><option value="Family Portraits" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Family Portraits, $500</option><option value="Video Editing" data-info="Reels, Instagram promos and YouTube">Video Editing, From $50/hr</option><option value="Product Shoot" data-info="Tell me what you are selling and what you need">Product Shoot, Ask for a quote</option><option value="Consultation" data-info="1 hour to talk through your idea">Consultation, $30</option></select><p class="note" id="package-info" hidden></p></div>
-<div class="field"><label for="f-first-choice-date">First Choice Date</label><input id="f-first-choice-date" type="date" name="First Choice Date" data-future></div>
-<div class="field"><label for="f-second-choice-date">Second Choice Date</label><input id="f-second-choice-date" type="date" name="Second Choice Date" data-future></div>
-</div>
-<fieldset>
-  <legend>Best Time of Day</legend>
-  <div class="choice-list">
-    <label class="choice"><input type="checkbox" name="Time of Day" value="Morning"> Morning</label>
-    <label class="choice"><input type="checkbox" name="Time of Day" value="Afternoon"> Afternoon</label>
-    <label class="choice"><input type="checkbox" name="Time of Day" value="Evening"> Evening</label>
-    <label class="choice"><input type="checkbox" name="Time of Day" value="Flexible"> Flexible</label>
-  </div>
-</fieldset>
+<form class="form-panel" data-send data-subject="New booking request" data-done="Your booking request was sent. Gabby will email you to confirm.">
+<h2>1. Pick your shoot</h2>
 <fieldset id="shoot">
-  <legend>Type of Shoot (pick at least one)</legend>
+  <legend>What kind of shoot? (pick at least one)</legend>
   <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Portrait"> Portrait</label>
     <label class="choice"><input type="checkbox" name="Shoot Type" value="Boudoir"> Boudoir</label>
     <label class="choice"><input type="checkbox" name="Shoot Type" value="Brand"> Brand</label>
     <label class="choice"><input type="checkbox" name="Shoot Type" value="Maternity"> Maternity</label>
-    <label class="choice"><input type="checkbox" name="Shoot Type" value="Portrait"> Portrait</label>
-    <label class="choice"><input type="checkbox" name="Shoot Type" value="Couples / Elopement"> Couples / Elopement</label>
     <label class="choice"><input type="checkbox" name="Shoot Type" value="Family"> Family</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Couples / Elopement"> Couples / Elopement</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Editorial"> Editorial</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Product"> Product</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Consultation"> Consultation</label>
   </div>
 </fieldset>
+<div class="field"><label for="f-package">Package</label><select id="f-package" name="Package"><option value="Not sure yet">Not sure yet</option><option value="Creative Portraits" data-info="2 hours, unlimited scenes, retouching included, 8 final images">Creative Portraits, $350</option><option value="Editorial Photoshoot" data-info="2 hours, unlimited scenes, retouching included, 20 final images">Editorial Photoshoot, $350</option><option value="Lifestyle &amp; Personal Branding" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Lifestyle &amp; Personal Branding, $500</option><option value="Maternity Photoshoot" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Maternity Photoshoot, $500</option><option value="Family Portraits" data-info="2 hours, unlimited scenes, retouching included, 15 final images">Family Portraits, $500</option><option value="Video Editing" data-info="Reels, Instagram promos and YouTube">Video Editing, From $50/hr</option><option value="Product Shoot" data-info="Tell me what you are selling and what you need">Product Shoot, Ask for a quote</option><option value="Consultation" data-info="1 hour to talk through your idea">Consultation, $30</option></select><p class="note" id="package-info" hidden></p></div>
+<h2>2. Pick a day and time</h2>
+<div class="calendar" id="calendar">
+  <div class="cal-top"><button type="button" class="cal-move" id="cal-back" aria-label="Previous month">←</button><strong id="cal-month" aria-live="polite"></strong><button type="button" class="cal-move" id="cal-next" aria-label="Next month">→</button></div>
+  <div class="cal-grid cal-names" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div class="cal-grid" id="cal-days"></div>
+</div>
+<input type="hidden" name="Date" id="f-date">
+<p class="picked" id="picked" role="status">No day picked yet.</p>
+<fieldset id="times"><legend>Start time</legend>
+  <div class="slots">
+    <label class="slot"><input type="radio" name="Time" value="9:00 AM" required><span>9:00 AM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="10:00 AM" required><span>10:00 AM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="11:00 AM" required><span>11:00 AM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="12:00 PM" required><span>12:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="1:00 PM" required><span>1:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="2:00 PM" required><span>2:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="3:00 PM" required><span>3:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="4:00 PM" required><span>4:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="5:00 PM" required><span>5:00 PM</span></label>
+    <label class="slot"><input type="radio" name="Time" value="6:00 PM" required><span>6:00 PM</span></label>
+  </div>
+</fieldset>
+<h2>3. Your style</h2>
 <fieldset>
-  <legend>Preferred Shoot Location</legend>
+  <legend>Location</legend>
   <div class="choice-list">
     <label class="choice"><input type="checkbox" name="Location" value="Home"> Home</label>
     <label class="choice"><input type="checkbox" name="Location" value="Studio"> Studio</label>
@@ -108,12 +114,19 @@
     <label class="choice"><input type="radio" name="Comfort Level" value="Comfortable With Anything"> Comfortable With Anything</label>
   </div>
 </fieldset>
+<div class="field full"><label for="f-notes">Who is in this session? Any notes or ideas?</label><textarea id="f-notes" name="Notes"></textarea></div>
+<h2>4. About you</h2>
+<div class="form-grid">
+<div class="field"><label for="f-first-name">First Name *</label><input id="f-first-name" type="text" name="First Name" required autocomplete="given-name"></div>
+<div class="field"><label for="f-last-name">Last Name *</label><input id="f-last-name" type="text" name="Last Name" required autocomplete="family-name"></div>
+<div class="field"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="Email" required autocomplete="email"></div>
+<div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="Phone" autocomplete="tel"></div>
+</div>
 <label class="choice adult" id="adult" hidden><input type="checkbox" name="Age Confirmed" value="Yes, everyone being photographed is 18 or older"> Everyone being photographed is 18 or older *</label>
-<div class="field full"><label for="f-session-details">Who is in this session? Any notes about the shoot?</label><textarea id="f-session-details" name="Session Details"></textarea></div>
-<div class="field full"><label for="f-ideas-and-inspiration">Props, poses, Pinterest boards, or inspiration? Feel free to share your ideas!</label><textarea id="f-ideas-and-inspiration" name="Ideas and Inspiration"></textarea></div>
+<p class="note">Booking sends Gabby your request. She will email you to confirm the day. Nothing to pay here.</p>
 
 <div class="hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
-<button class="button" type="submit">SEND BOOKING REQUEST</button>
+<button class="button" type="submit">BOOK MY SHOOT</button>
 <p class="status" role="status" hidden></p>
 <p class="note">Your answers are emailed to Gabby through FormSubmit, a form delivery service that keeps a copy for 30 days.</p>
 </form>
@@ -131,6 +144,6 @@
     </span>
   </div>
 </footer>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
