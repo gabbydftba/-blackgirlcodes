@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         clearTimeout(timer);
         const result = await reply.json();
-        if (!reply.ok || String(result.success) !== "true") throw new Error("not sent");
+        if (!reply.ok || String(result.success) !== "true") throw new Error(result.message || "HTTP " + reply.status);
         status.textContent = form.dataset.done;
         form.reset();
         form.dispatchEvent(new Event("change"));
@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
         link.textContent = "Send it from your email app";
         status.textContent = "That didn't go through. Your answers are still here. ";
         status.append(link, " or try again.");
+        status.title = "Reason: " + error.message;
       }
       status.hidden = false;
       button.disabled = false;
