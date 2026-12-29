@@ -3,259 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pre-Shoot Questionnaire | Poux Productions</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Book a Shoot | Poux Productions</title>
+  <meta name="description" content="Send a booking request to Gabby Poux: choose a package, dates, location, look and vibe. No payment needed.">
+  <meta name="theme-color" content="#090b0a">
+  <link rel="canonical" href="https://gabbydftba.github.io/-blackgirlcodes/questionnaire.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book a Shoot | Poux Productions">
+  <meta property="og:description" content="Send a booking request to Gabby Poux: choose a package, dates, location, look and vibe. No payment needed.">
+  <meta property="og:url" content="https://gabbydftba.github.io/-blackgirlcodes/questionnaire.html">
+  <meta property="og:image" content="https://static.wixstatic.com/media/56710a_41187ea1703c46c7b3c34df456ac3f0b~mv2.jpg/v1/fill/w_1200,h_630,fp_0.49_0.25,q_80/photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23b8f2d0'/%3E%3Ctext x='50' y='73' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='64' fill='%23101410'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://static.wixstatic.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html">
-      <strong>POUX</strong><span>PRODUCTIONS</span>
-    </a>
-
-    <button class="menu-toggle" aria-expanded="false">MENU ☰</button>
-
-    <nav class="nav-links">
-      <a href="index.html">HOME</a>
-      <a href="questionnaire.html">BOOKING</a>
-      <a href="contact.html">CONTACT</a>
-      <a class="nav-portfolio" href="https://gabbydftba.wixsite.com/photos"
-         target="_blank" rel="noopener noreferrer">PORTFOLIO ↗</a>
-    </nav>
+    <a class="brand" href="index.html"><strong>POUX</strong><span>PRODUCTIONS</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">MENU ☰</button>
+    <nav class="nav-links" id="nav" aria-label="Main"><a href="index.html">HOME</a><a href="albums.html">PHOTOS</a><a href="index.html#packages">PACKAGES</a><a href="contact.html">CONTACT</a><a href="questionnaire.html" class="nav-book" aria-current="page">BOOK A SHOOT</a></nav>
   </div>
 </header>
-
-<main>
-
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow">LET'S PLAN YOUR SESSION</div>
-    <h1>Pre-Shoot<br>Questionnaire</h1>
-    <p>
-      Tell us about yourself, your ideas,
-      and what you want your photography session to feel like.
-    </p>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <div class="eyebrow">LET'S PLAN YOUR SESSION</div>
+  <h1>Book a Shoot</h1>
+  <p>Tell me what you want your session to feel like. No payment needed. Gabby will email you to confirm a date.</p>
+</div></section><section class="section"><div class="container form-wrap">
+<form class="form-panel" data-send data-subject="New booking request" data-done="Your booking request was sent. Gabby will email you to set the date.">
+<h2>About You</h2>
+<div class="form-grid">
+<div class="field"><label for="f-first-name">First Name *</label><input id="f-first-name" type="text" name="First Name" required autocomplete="given-name"></div>
+<div class="field"><label for="f-last-name">Last Name *</label><input id="f-last-name" type="text" name="Last Name" required autocomplete="family-name"></div>
+<div class="field"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="Email" required autocomplete="email"></div>
+<div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="Phone" autocomplete="tel"></div>
+</div>
+<h2>Your Shoot</h2>
+<div class="form-grid">
+<div class="field full"><label for="f-package">Package</label><select id="f-package" name="Package"><option value="Not sure yet">Not sure yet</option><option value="Creative Portraits">Creative Portraits, $350</option><option value="Editorial Photoshoot">Editorial Photoshoot, $350</option><option value="Lifestyle &amp; Personal Branding">Lifestyle &amp; Personal Branding, $500</option><option value="Maternity Photoshoot">Maternity Photoshoot, $500</option><option value="Family Portraits">Family Portraits, $500</option><option value="Video Editing">Video Editing, From $50/hr</option><option value="Product Shoot">Product Shoot, Ask for a quote</option><option value="Consultation">Consultation, $30</option></select></div>
+<div class="field"><label for="f-first-choice-date">First Choice Date</label><input id="f-first-choice-date" type="date" name="First Choice Date" data-future></div>
+<div class="field"><label for="f-second-choice-date">Second Choice Date</label><input id="f-second-choice-date" type="date" name="Second Choice Date" data-future></div>
+</div>
+<fieldset>
+  <legend>Best Time of Day</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Time of Day" value="Morning"> Morning</label>
+    <label class="choice"><input type="checkbox" name="Time of Day" value="Afternoon"> Afternoon</label>
+    <label class="choice"><input type="checkbox" name="Time of Day" value="Evening"> Evening</label>
+    <label class="choice"><input type="checkbox" name="Time of Day" value="Flexible"> Flexible</label>
   </div>
-</section>
-
-<section class="section">
-  <div class="container form-wrap">
-
-    <form class="form-panel" data-mailto
-          data-subject="Poux Productions Pre-Shoot Questionnaire">
-
-      <h2>About You</h2>
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>First Name *</label>
-          <input name="First Name" required>
-        </div>
-
-        <div class="field">
-          <label>Last Name *</label>
-          <input name="Last Name" required>
-        </div>
-
-        <div class="field">
-          <label>Email Address *</label>
-          <input type="email" name="Email" required>
-        </div>
-
-        <div class="field">
-          <label>Phone Number</label>
-          <input type="tel" name="Phone">
-        </div>
-
-        <div class="field full">
-          <label>
-            Who is in this session? Possible dates that can work?
-            Any notes about the shoot?
-          </label>
-          <textarea name="Session Details"></textarea>
-        </div>
-
-        <div class="field full">
-          <label>
-            Props, poses, Pinterest boards, or inspiration?
-            Feel free to share your ideas!
-          </label>
-          <textarea name="Ideas and Inspiration"></textarea>
-        </div>
-
-      </div>
-
-      <fieldset>
-        <legend>Type of Shoot</legend>
-
-        <div class="choice-list">
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Boudoir">
-            Boudoir
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Brand">
-            Brand
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Maternity">
-            Maternity
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Portrait">
-            Portrait
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Couples / Elopement">
-            Couples / Elopement
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Shoot Type" value="Family">
-            Family
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Preferred Shoot Location</legend>
-
-        <div class="choice-list">
-          <label class="choice">
-            <input type="checkbox" name="Location" value="Home">
-            Home
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Location" value="Studio">
-            Studio
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Location" value="Outdoor">
-            Outdoor
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Location" value="I will provide">
-            I will provide
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Makeup / Look</legend>
-
-        <div class="choice-list">
-          <label class="choice">
-            <input type="checkbox" name="Makeup" value="Dark Moody Dramatic">
-            Dark, Moody, Dramatic
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Makeup" value="Light Pastel Airy">
-            Light, Pastel, Airy
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Makeup" value="Natural Minimal">
-            Natural / Minimal
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Makeup" value="Undecided">
-            Haven't decided yet
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Vibe / Atmosphere</legend>
-
-        <div class="choice-list">
-          <label class="choice">
-            <input type="checkbox" name="Vibe" value="Bright and Fun">
-            Bright & Fun
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Vibe" value="Dark and Moody">
-            Dark & Moody
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Vibe" value="Deep and Romantic">
-            Deep & Romantic
-          </label>
-
-          <label class="choice">
-            <input type="checkbox" name="Vibe" value="Weird and Chaotic">
-            Weird & Chaotic
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Comfort Level</legend>
-
-        <div class="choice-list">
-
-          <label class="choice">
-            <input type="radio" name="Comfort Level" value="Conservative">
-            Conservative
-          </label>
-
-          <label class="choice">
-            <input type="radio" name="Comfort Level" value="Partial Nudity">
-            Partial Nudity
-          </label>
-
-          <label class="choice">
-            <input type="radio" name="Comfort Level" value="Illusion of Nudity">
-            Illusion of Nudity
-          </label>
-
-          <label class="choice">
-            <input type="radio" name="Comfort Level" value="Tastefully Done Full Nudity">
-            Tastefully Done Full Nudity
-          </label>
-
-          <label class="choice">
-            <input type="radio" name="Comfort Level" value="Comfortable With Anything">
-            Comfortable With Anything
-          </label>
-
-        </div>
-      </fieldset>
-
-      <button class="button" type="submit">
-        SUBMIT QUESTIONNAIRE
-      </button>
-
-      <p class="note">
-        Submitting opens your email application with your answers prepared.
-      </p>
-
-    </form>
-
+</fieldset>
+<fieldset id="shoot">
+  <legend>Type of Shoot (pick at least one)</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Boudoir"> Boudoir</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Brand"> Brand</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Maternity"> Maternity</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Portrait"> Portrait</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Couples / Elopement"> Couples / Elopement</label>
+    <label class="choice"><input type="checkbox" name="Shoot Type" value="Family"> Family</label>
   </div>
-</section>
+</fieldset>
+<fieldset>
+  <legend>Preferred Shoot Location</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Location" value="Home"> Home</label>
+    <label class="choice"><input type="checkbox" name="Location" value="Studio"> Studio</label>
+    <label class="choice"><input type="checkbox" name="Location" value="Outdoor"> Outdoor</label>
+    <label class="choice"><input type="checkbox" name="Location" value="I will provide"> I will provide</label>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>Makeup / Look</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Makeup" value="Dark, Moody, Dramatic"> Dark, Moody, Dramatic</label>
+    <label class="choice"><input type="checkbox" name="Makeup" value="Light, Pastel, Airy"> Light, Pastel, Airy</label>
+    <label class="choice"><input type="checkbox" name="Makeup" value="Natural / Minimal"> Natural / Minimal</label>
+    <label class="choice"><input type="checkbox" name="Makeup" value="Haven't decided yet"> Haven't decided yet</label>
+    <label class="choice"><input type="checkbox" name="Makeup" value="None"> None</label>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>Vibe / Atmosphere</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="checkbox" name="Vibe" value="Bright &amp; Fun"> Bright &amp; Fun</label>
+    <label class="choice"><input type="checkbox" name="Vibe" value="Dark &amp; Moody"> Dark &amp; Moody</label>
+    <label class="choice"><input type="checkbox" name="Vibe" value="Deep &amp; Romantic"> Deep &amp; Romantic</label>
+    <label class="choice"><input type="checkbox" name="Vibe" value="Weird &amp; Chaotic"> Weird &amp; Chaotic</label>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>Comfort Level</legend>
+  <div class="choice-list">
+    <label class="choice"><input type="radio" name="Comfort Level" value="Conservative"> Conservative</label>
+    <label class="choice"><input type="radio" name="Comfort Level" value="Partial Nudity"> Partial Nudity</label>
+    <label class="choice"><input type="radio" name="Comfort Level" value="Illusion of Nudity"> Illusion of Nudity</label>
+    <label class="choice"><input type="radio" name="Comfort Level" value="Tastefully Done Full Nudity"> Tastefully Done Full Nudity</label>
+    <label class="choice"><input type="radio" name="Comfort Level" value="Comfortable With Anything"> Comfortable With Anything</label>
+  </div>
+</fieldset>
+<label class="choice adult" id="adult" hidden><input type="checkbox" name="Age Confirmed" value="Yes, everyone being photographed is 18 or older"> Everyone being photographed is 18 or older *</label>
+<div class="field full"><label for="f-session-details">Who is in this session? Any notes about the shoot?</label><textarea id="f-session-details" name="Session Details"></textarea></div>
+<div class="field full"><label for="f-ideas-and-inspiration">Props, poses, Pinterest boards, or inspiration? Feel free to share your ideas!</label><textarea id="f-ideas-and-inspiration" name="Ideas and Inspiration"></textarea></div>
 
+<div class="hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<button class="button" type="submit">SEND BOOKING REQUEST</button>
+<p class="status" role="status" hidden></p>
+<p class="note">Your answers are emailed to Gabby through FormSubmit, a form delivery service that keeps a copy for 30 days.</p>
+</form>
+</div></section>
 </main>
-
 <footer class="site-footer">
   <div class="footer-inner">
     <span>© 2026 POUX PRODUCTIONS</span>
-    <a href="index.html">HOME</a>
+    <span>
+      <a href="albums.html">PHOTOS</a> ·
+      <a href="model-contract.html">MODEL CONTRACT</a> ·
+      <a href="photo-waiver.html">PHOTO WAIVER</a> ·
+      <a href="contact.html">CONTACT</a> ·
+      <a href="https://www.instagram.com/gabbypouxphoto/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+    </span>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

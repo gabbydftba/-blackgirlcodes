@@ -4,121 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo Waiver | Poux Productions</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Photography consent and release form for sessions with Poux Productions.">
+  <meta name="theme-color" content="#090b0a">
+  <link rel="canonical" href="https://gabbydftba.github.io/-blackgirlcodes/photo-waiver.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo Waiver | Poux Productions">
+  <meta property="og:description" content="Photography consent and release form for sessions with Poux Productions.">
+  <meta property="og:url" content="https://gabbydftba.github.io/-blackgirlcodes/photo-waiver.html">
+  <meta property="og:image" content="https://static.wixstatic.com/media/56710a_41187ea1703c46c7b3c34df456ac3f0b~mv2.jpg/v1/fill/w_1200,h_630,fp_0.49_0.25,q_80/photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23b8f2d0'/%3E%3Ctext x='50' y='73' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='64' fill='%23101410'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://static.wixstatic.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html">
-      <strong>POUX</strong><span>PRODUCTIONS</span>
-    </a>
-
-    <button class="menu-toggle" aria-expanded="false">MENU ☰</button>
-
-    <nav class="nav-links">
-      <a href="index.html">HOME</a>
-      <a href="questionnaire.html">BOOKING</a>
-      <a href="contact.html">CONTACT</a>
-      <a class="nav-portfolio" href="https://gabbydftba.wixsite.com/photos"
-         target="_blank" rel="noopener noreferrer">PORTFOLIO ↗</a>
-    </nav>
+    <a class="brand" href="index.html"><strong>POUX</strong><span>PRODUCTIONS</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">MENU ☰</button>
+    <nav class="nav-links" id="nav" aria-label="Main"><a href="index.html">HOME</a><a href="albums.html">PHOTOS</a><a href="index.html#packages">PACKAGES</a><a href="contact.html">CONTACT</a><a href="questionnaire.html" class="nav-book">BOOK A SHOOT</a></nav>
   </div>
 </header>
-
-<main>
-
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow">BEFORE YOUR SESSION</div>
-    <h1>Photography<br>Consent & Release</h1>
-    <p>
-      Please provide your information and review
-      the photography consent details.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container form-wrap">
-
-    <form class="form-panel" data-mailto
-          data-subject="Poux Productions Photography Consent">
-
-      <h2>Client Information</h2>
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>First Name *</label>
-          <input name="First Name" required>
-        </div>
-
-        <div class="field">
-          <label>Last Name *</label>
-          <input name="Last Name" required>
-        </div>
-
-        <div class="field full">
-          <label>Email Address *</label>
-          <input type="email" name="Email" required>
-        </div>
-
-        <div class="field">
-          <label>Date of Birth *</label>
-          <input type="date" name="Date of Birth" required>
-        </div>
-
-        <div class="field">
-          <label>Initials *</label>
-          <input name="Initials" maxlength="10" required>
-        </div>
-
-      </div>
-
-      <fieldset>
-        <legend>Photography Consent</legend>
-
-        <p>
-          I acknowledge that I am participating in a photography
-          session with Poux Productions and understand that
-          photographs will be taken during the session.
-        </p>
-
-        <label class="choice">
-          <input type="checkbox"
-                 name="Photography Consent"
-                 value="Consent provided"
-                 required>
-          I acknowledge and agree to the photography consent terms
-          presented to me.
-        </label>
-
-      </fieldset>
-
-      <p class="note">
-        Please review the complete original release before signing.
-        This recreated form is not a verified copy of the original legal document.
-      </p>
-
-      <button class="button" type="submit">
-        SUBMIT CONSENT
-      </button>
-
-    </form>
-
-  </div>
-</section>
-
+<main id="main">
+<section class="page-hero"><div class="container">
+  <div class="eyebrow">BEFORE YOUR SESSION</div>
+  <h1>Photography<br>Consent &amp; Release</h1>
+  <p>Fill this in before your session.</p>
+</div></section><section class="section"><div class="container form-wrap">
+<form class="form-panel" data-send data-subject="Photo consent and release" data-done="Your consent form was sent.">
+<h2>Client Information</h2>
+<div class="form-grid">
+<div class="field"><label for="f-first-name">First Name *</label><input id="f-first-name" type="text" name="First Name" required autocomplete="given-name"></div>
+<div class="field"><label for="f-last-name">Last Name *</label><input id="f-last-name" type="text" name="Last Name" required autocomplete="family-name"></div>
+<div class="field full"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="Email" required autocomplete="email"></div>
+<div class="field"><label for="f-date-of-birth">Date of Birth *</label><input id="f-date-of-birth" type="date" name="Date of Birth" required autocomplete="bday"></div>
+<div class="field"><label for="f-initials">Initials *</label><input id="f-initials" type="text" name="Initials" required maxlength="10"></div>
+</div>
+<fieldset><legend>Consent</legend>
+<label class="choice"><input type="checkbox" name="Consent" value="I hereby give my consent to be photographed by Gabby Poux Photo" required> <span>I hereby give my consent to be photographed by Gabby Poux Photo. <a href="https://docs.google.com/document/d/1zEIpiqBbVeYClXh_iL1Nk9KhMDPws_sFpaD2Zwq21NI/preview" target="_blank" rel="noopener">View terms of use ↗</a></span></label>
+</fieldset>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<button class="button" type="submit">SUBMIT CONSENT</button>
+<p class="status" role="status" hidden></p>
+<p class="note">Your answers are emailed to Gabby through FormSubmit, a form delivery service that keeps a copy for 30 days.</p>
+</form>
+</div></section>
 </main>
-
 <footer class="site-footer">
   <div class="footer-inner">
     <span>© 2026 POUX PRODUCTIONS</span>
-    <a href="index.html">HOME</a>
+    <span>
+      <a href="albums.html">PHOTOS</a> ·
+      <a href="model-contract.html">MODEL CONTRACT</a> ·
+      <a href="photo-waiver.html">PHOTO WAIVER</a> ·
+      <a href="contact.html">CONTACT</a> ·
+      <a href="https://www.instagram.com/gabbypouxphoto/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+    </span>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
