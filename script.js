@@ -32,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const answers = {};
     form.querySelectorAll("[name]").forEach(function (field) {
       const name = field.name;
-      if (name.startsWith("_")) return;
       if (name === "Age Confirmed" && field.closest("[hidden]")) return;
       if (!(name in answers)) answers[name] = [];
       const choice = field.type === "checkbox" || field.type === "radio";
@@ -156,13 +155,11 @@ document.addEventListener("DOMContentLoaded", function () {
     setUpCalendar(form);
   }
 
-  // Sends a form to Gabby's inbox. If that fails, offers the visitor's own email app instead.
+  // Opens an email to Gabby with every answer filled in. No outside service, nothing to pay.
   document.querySelectorAll("form[data-send]").forEach(function (form) {
-    const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector(".status");
-    const label = button.textContent;
 
-    form.addEventListener("submit", async function (event) {
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
       const day = form.querySelector("#f-date");
       if (day && !day.value) {
@@ -176,44 +173,34 @@ document.addEventListener("DOMContentLoaded", function () {
       const hold = calendarLink(form, answers);
       if (hold) answers["Add to Google Calendar"] = hold;
       const subject = form.dataset.subject + ": " + answers["First Name"] + " " + answers["Last Name"];
-      button.disabled = true;
-      button.textContent = "SENDING...";
-      status.hidden = true;
+      const text = Object.keys(answers).filter(function (k) { return answers[k] !== "Not answered"; })
+        .map(function (k) { return k + ": " + answers[k]; }).join("\r\n");
 
-      try {
-        const stop = new AbortController();
-        const timer = setTimeout(function () { stop.abort(); }, 20000);
-        const reply = await fetch("https://formsubmit.co/ajax/" + bookingEmail, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          signal: stop.signal,
-          body: JSON.stringify(Object.assign({}, answers, {
-            _subject: subject,
-            _replyto: answers.Email,
-            _template: "table",
-            _honey: form.elements._honey.value
-          }))
-        });
-        clearTimeout(timer);
-        const result = await reply.json();
-        if (!reply.ok || String(result.success) !== "true") throw new Error(result.message || "HTTP " + reply.status);
-        status.textContent = form.dataset.done + (answers.Date ? " You asked for " + answers.Date + " at " + answers.Time + "." : "");
-        form.reset();
-        form.dispatchEvent(new Event("change"));
-      } catch (error) {
-        const text = Object.keys(answers).filter(function (k) { return answers[k] !== "Not answered"; }).map(function (k) { return k + ": " + answers[k]; }).join("\n");
+      const button = function (label, href) {
         const link = document.createElement("a");
-        link.href = "mailto:" + bookingEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-        link.target = "_top";
-        link.textContent = "Send it from your email app";
-        status.textContent = "That didn't go through. Your answers are still here. ";
-        status.append(link, " or try again.");
-        status.title = "Reason: " + error.message;
-      }
+        link.className = "button";
+        link.textContent = label;
+        link.href = href;
+        return link;
+      };
+      const words = "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      const mail = button("OPEN MY EMAIL", "mailto:" + bookingEmail + "?" + words);
+      mail.target = "_top";
+      const gmail = button("USE GMAIL", "https://mail.google.com/mail/?view=cm&fs=1&to=" + bookingEmail + "&su=" + words.slice(8));
+      gmail.target = "_blank";
+      gmail.rel = "noopener";
+
+      const title = document.createElement("strong");
+      title.textContent = form.dataset.done + " Press Send in your email to finish.";
+      const help = document.createElement("p");
+      help.textContent = "Email didn't open? Tap one of these. You can also write to " + bookingEmail + ".";
+      const row = document.createElement("div");
+      row.className = "send-row";
+      row.append(mail, gmail);
+      status.replaceChildren(title, help, row);
       status.hidden = false;
-      button.disabled = false;
-      button.textContent = label;
       status.scrollIntoView({ block: "center" });
+      mail.click();
     });
   });
 

@@ -501,3 +501,8 @@ input, select, textarea { font-size: 16px; min-height: 48px; border-radius: 0; c
 .slot input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
 #shoot .choice-list { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
 @media (max-width: 780px) { #shoot { padding: 12px; } }
+.status p { color: inherit; margin: 10px 0; }
+.send-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.status .send-row a, .embed .status .send-row a { color: #101410; text-align: center; }
+.embed .status .send-row a { color: #fff; }
+@media (max-width: 360px) { .page-hero h1 { font-size: 2.1rem; } }

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://static.wixstatic.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
   <h1>Book a Shoot</h1>
   <p>Tell me what you want your session to feel like. No payment needed. Gabby will email you to confirm a date.</p>
 </div></section><section class="section"><div class="container form-wrap">
-<form class="form-panel" data-send data-subject="New booking request" data-done="Your booking request was sent. Gabby will email you to confirm.">
+<form class="form-panel" data-send data-subject="New booking request" data-done="Your booking request is ready.">
 <h2>1. Pick your shoot</h2>
 <fieldset id="shoot">
   <legend>What kind of shoot? (pick at least one)</legend>
@@ -123,7 +123,7 @@
     <label class="choice"><input type="radio" name="Comfort Level" value="Comfortable With Anything"> Comfortable With Anything</label>
   </div>
 </fieldset>
-<div class="field full"><label for="f-notes">Who is in this session? Any notes or ideas?</label><textarea id="f-notes" name="Notes"></textarea></div>
+<div class="field full"><label for="f-notes">Who is in this session? Any notes or ideas?</label><textarea id="f-notes" name="Notes" maxlength="1000"></textarea></div>
 <h2>4. About you</h2>
 <div class="form-grid">
 <div class="field"><label for="f-first-name">First Name *</label><input id="f-first-name" type="text" name="First Name" required autocomplete="given-name"></div>
@@ -132,12 +132,11 @@
 <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="Phone" autocomplete="tel"></div>
 </div>
 <label class="choice adult" id="adult" hidden><input type="checkbox" name="Age Confirmed" value="Yes, everyone being photographed is 18 or older"> Everyone being photographed is 18 or older *</label>
-<p class="note">Booking sends Gabby your request. She will email you to confirm the day. Nothing to pay here.</p>
+<p class="note">This is a request. Gabby will email you to confirm the day. Nothing to pay here.</p>
 
-<div class="hp" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <button class="button" type="submit">BOOK MY SHOOT</button>
-<p class="status" role="status" hidden></p>
-<p class="note">Your answers are emailed to Gabby through FormSubmit, a form delivery service that keeps a copy for 30 days.</p>
+<div class="status" role="status" tabindex="-1" hidden></div>
+<p class="note">This opens an email to Gabby with your answers filled in. Just press Send.</p>
 </form>
 </div></section>
 </main>
@@ -153,6 +152,6 @@
     </span>
   </div>
 </footer>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
