@@ -3,6 +3,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // Booking and contact messages go to this address.
   const bookingEmail = "gabbydftba@gmail.com";
 
+  // Inside the Wix site: tell the page how tall the form is, so there is no second scrollbar.
+  if (document.documentElement.classList.contains("embed") && window.parent !== window) {
+    const tell = function () {
+      window.parent.postMessage({ pouxFormHeight: document.body.offsetHeight }, "https://gabbydftba.wixsite.com");
+    };
+    new ResizeObserver(tell).observe(document.body);
+    tell();
+  }
+
   // Phone menu
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".nav-links");
@@ -55,6 +64,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const list = document.getElementById("f-package");
     if (wanted && Array.from(list.options).some(function (o) { return o.value === wanted; })) list.value = wanted;
 
+    const info = document.getElementById("package-info");
+    const describe = function () {
+      info.textContent = list.selectedOptions[0].dataset.info || "";
+      info.hidden = !info.textContent;
+    };
+    form.addEventListener("change", describe);
+    describe();
+
     const now = new Date();
     const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     form.querySelectorAll("[data-future]").forEach(function (d) { d.min = today; });
@@ -98,6 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const text = Object.keys(answers).map(function (k) { return k + ": " + answers[k]; }).join("\n");
         const link = document.createElement("a");
         link.href = "mailto:" + bookingEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+        link.target = "_top";
         link.textContent = "Send it from your email app";
         status.textContent = "That didn't go through. Your answers are still here. ";
         status.append(link, " or try again.");

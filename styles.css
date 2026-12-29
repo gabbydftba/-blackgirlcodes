@@ -465,3 +465,17 @@ input, select, textarea { font-size: 16px; min-height: 48px; border-radius: 0; c
   .footer-inner a { display: inline-block; padding: 8px 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Booking form shown inside the Wix site */
+.embed { --bg: #fff; --panel: #fff; --text: #111; --muted: #444; --mint: #dbfbd0; --border: #ccc; }
+.embed .site-header, .embed .site-footer, .embed .page-hero, .embed .skip { display: none; }
+.embed .section { padding: 0; }
+.embed .container { width: 100%; }
+.embed .form-panel { border: 0; padding: 4px 16px 24px; }
+.embed input, .embed select, .embed textarea { background: #fff; color: #111; border-color: #767676; color-scheme: light; }
+.embed .choice input { accent-color: #111; }
+.embed legend, .embed .choice a, .embed .status a { color: #111; }
+.embed .button { background: #111; border-color: #111; color: #fff; }
+.embed .button:hover { background: #333; }
+.embed .status, .embed .adult { border-color: #111; background: var(--mint); color: #111; }
+.embed :focus-visible { outline-color: #111; }
