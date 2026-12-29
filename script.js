@@ -155,12 +155,96 @@ document.addEventListener("DOMContentLoaded", function () {
     setUpCalendar(form);
   }
 
-  // Opens an email to Gabby with every answer filled in. No outside service, nothing to pay.
+  // Sends the answers to Gabby's free Wix form, and Wix emails them to her.
+  // The client id is public: it only gives the access any visitor to her site has.
+  const wixClient = "a815186f-3747-419d-ad73-ca94dc1a154c";
+  const wixForm = "cefc791b-926b-4539-bedb-62019435c0f5";
+
+  async function post(url, body, token, signal) {
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = token;
+    const reply = await fetch("https://www.wixapis.com/" + url, {
+      method: "POST", headers: headers, body: JSON.stringify(body), signal: signal
+    });
+    if (!reply.ok) throw new Error("Wix answered " + reply.status);
+    return reply.json();
+  }
+
+  async function sendToGabby(subject, answers) {
+    const get = function (name) { return answers[name] && answers[name] !== "Not answered" ? answers[name] : ""; };
+    const lines = function (names) {
+      return names.filter(get).map(function (name) { return name + ": " + get(name); }).join("\n");
+    };
+    const all = {
+      first_name_b001: get("First Name"),
+      last_name_b002: get("Last Name"),
+      email_b003: get("Email"),
+      phone_b004: get("Phone"),
+      shoot_b005: get("Shoot Type") || subject,
+      when_b006: get("Date") && get("Date") + " at " + get("Time"),
+      package_b007: get("Package"),
+      style_b008: lines(["Location", "Makeup", "Vibe", "Comfort Level", "Age Confirmed"]),
+      notes_b009: get("Notes") || get("Message"),
+      calendar_b010: get("Add to Google Calendar")
+    };
+    Object.keys(all).forEach(function (key) { if (!all[key]) delete all[key]; });
+    const stop = new AbortController();
+    const timer = setTimeout(function () { stop.abort(); }, 25000);
+    try {
+      const pass = await post("oauth2/token", { clientId: wixClient, grantType: "anonymous" }, "", stop.signal);
+      const saved = await post("form-submission-service/v4/submissions",
+        { submission: { formId: wixForm, submissions: all } }, pass.access_token, stop.signal);
+      if (!saved.submission || !saved.submission.id) throw new Error("Not saved");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   document.querySelectorAll("form[data-send]").forEach(function (form) {
     const status = form.querySelector(".status");
+    const send = form.querySelector('button[type="submit"]');
+    const label = send.textContent;
 
-    form.addEventListener("submit", function (event) {
+    const show = function (parts) {
+      status.replaceChildren.apply(status, parts);
+      status.hidden = false;
+      status.scrollIntoView({ block: "center" });
+    };
+    const make = function (tag, text) {
+      const item = document.createElement(tag);
+      item.textContent = text;
+      return item;
+    };
+
+    // Only if sending fails: let the visitor email the same answers instead.
+    const emailInstead = function (subject, answers) {
+      const text = Object.keys(answers).filter(function (k) { return answers[k] !== "Not answered"; })
+        .map(function (k) { return k + ": " + answers[k]; }).join("\r\n");
+      const button = function (name, href, target) {
+        const link = make("a", name);
+        link.className = "button";
+        link.href = href;
+        link.target = target;
+        link.rel = "noopener";
+        return link;
+      };
+      const words = "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      const row = document.createElement("div");
+      row.className = "send-row";
+      row.append(
+        button("OPEN MY EMAIL", "mailto:" + bookingEmail + "?" + words, "_top"),
+        button("USE GMAIL", "https://mail.google.com/mail/?view=cm&fs=1&to=" + bookingEmail + "&su=" + words.slice(8), "_blank")
+      );
+      show([
+        make("strong", "That didn't go through. Your answers are still here."),
+        make("p", "Tap the button to try again, or email them to " + bookingEmail + ":"),
+        row
+      ]);
+    };
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (send.disabled) return;
       const day = form.querySelector("#f-date");
       if (day && !day.value) {
         const picked = document.getElementById("picked");
@@ -173,34 +257,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const hold = calendarLink(form, answers);
       if (hold) answers["Add to Google Calendar"] = hold;
       const subject = form.dataset.subject + ": " + answers["First Name"] + " " + answers["Last Name"];
-      const text = Object.keys(answers).filter(function (k) { return answers[k] !== "Not answered"; })
-        .map(function (k) { return k + ": " + answers[k]; }).join("\r\n");
 
-      const button = function (label, href) {
-        const link = document.createElement("a");
-        link.className = "button";
-        link.textContent = label;
-        link.href = href;
-        return link;
-      };
-      const words = "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-      const mail = button("OPEN MY EMAIL", "mailto:" + bookingEmail + "?" + words);
-      mail.target = "_top";
-      const gmail = button("USE GMAIL", "https://mail.google.com/mail/?view=cm&fs=1&to=" + bookingEmail + "&su=" + words.slice(8));
-      gmail.target = "_blank";
-      gmail.rel = "noopener";
-
-      const title = document.createElement("strong");
-      title.textContent = form.dataset.done + " Press Send in your email to finish.";
-      const help = document.createElement("p");
-      help.textContent = "Email didn't open? Tap one of these. You can also write to " + bookingEmail + ".";
-      const row = document.createElement("div");
-      row.className = "send-row";
-      row.append(mail, gmail);
-      status.replaceChildren(title, help, row);
-      status.hidden = false;
-      status.scrollIntoView({ block: "center" });
-      mail.click();
+      send.disabled = true;
+      send.textContent = "SENDING...";
+      try {
+        await sendToGabby(form.dataset.subject, answers);
+        show([make("strong", form.dataset.done), make("p", "Gabby will email you at " + answers.Email + ".")]);
+        form.reset();
+      } catch (error) {
+        emailInstead(subject, answers);
+      }
+      send.disabled = false;
+      send.textContent = label;
     });
   });
 
